@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Газетная новость</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Шрифт с газетным характером -->
+    <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            background: #fdfdfb;
+            color: #111;
+            font-family: "PT Serif", serif;
+        }
+
+        header {
+            border-bottom: 3px solid #000;
+            padding: 20px 0 10px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+        }
+
+        header .date {
+            font-size: 0.9rem;
+            color: #555;
+            margin-top: 5px;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .headline {
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .subheadline {
+            font-size: 1.2rem;
+            color: #444;
+            margin-bottom: 25px;
+        }
+
+        .meta {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 10px;
+        }
+
+        .lead-photo {
+            margin: 30px 0;
+        }
+
+        .lead-photo img {
+            width: 100%;
+            display: block;
+        }
+
+        /* Место для фото нарушителя */
+        .photo-placeholder {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            box-sizing: border-box;
+            border: 2px dashed #888;
+            background: #efefea;
+            color: #666;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .photo-placeholder strong {
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .photo-placeholder span {
+            font-size: 0.9rem;
+            margin-top: 6px;
+        }
+
+        .photo-caption {
+            font-size: 0.85rem;
+            color: #555;
+            margin-top: 6px;
+        }
+
+        .article {
+            column-count: 2;
+            column-gap: 40px;
+            font-size: 1.05rem;
+            line-height: 1.75;
+        }
+
+        .article p {
+            margin-top: 0;
+            text-align: justify;
+        }
+
+        .article > p:first-child::first-letter {
+            font-size: 3.2rem;
+            font-weight: 700;
+            float: left;
+            line-height: 1;
+            margin: 4px 10px 0 0;
+        }
+
+        .article h3 {
+            font-size: 1.15rem;
+            margin: 20px 0 10px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 4px;
+            break-after: avoid;
+        }
+
+        .article blockquote {
+            margin: 0 0 14px;
+            padding-left: 14px;
+            border-left: 3px solid #000;
+            font-style: italic;
+            break-inside: avoid;
+        }
+
+        .article ul {
+            margin: 0 0 14px;
+            padding-left: 20px;
+        }
+
+        .article li {
+            margin-bottom: 6px;
+        }
+
+        .article .closing {
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .article .tagline {
+            font-style: italic;
+            color: #555;
+            text-align: left;
+        }
+
+        footer {
+            border-top: 1px solid #ccc;
+            margin-top: 50px;
+            padding: 15px 0;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+        @media (max-width: 768px) {
+            .article {
+                column-count: 1;
+            }
+
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .headline {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>ЕЖЕДНЕВНАЯ ГАЗЕТА</h1>
+    <div class="date">ALMATY • 15 декабря 2026</div>
+</header>
+
+<main>
+    <h2 class="headline">Экстренный репортаж: несанкционированная фотосессия в Avenue (Just Speak It)</h2>
+    <div class="subheadline">
+        Обычный разговор перед уроком превратился в международный скандал местного масштаба.
+    </div>
+
+    <div class="meta">
+        Автор: Редакция Faris's news • Вечерний выпуск
+    </div>
+
+    <!-- ГЛАВНОЕ ФОТО: берётся из photo.jpeg, пока файла нет — показывается рамка -->
+    <div class="lead-photo">
+        <img src="photo.jpeg" alt="Фото нарушителя"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder" style="display:none;">
+            <strong>Здесь будет фото нарушителя</strong>
+            <span>Фото разыскивается следствием</span>
+        </div>
+        <div class="photo-caption">
+            Предполагаемый организатор фотосессии. Подозреваемая сохраняет подозрительное спокойствие.
+        </div>
+    </div>
+
+    <div class="article">
+        <p>АЛМАТЫ — Сегодня вечером на пересечении улиц Абая и Ауэзова, в филиале Avenue (Just Speak It), произошло событие, которое, по мнению очевидцев, навсегда войдёт в историю учебного заведения. Обычный вечер перед уроком неожиданно превратился в настоящую фотоохоту.</p>
+
+        <h3>Хроника происшествия</h3>
+
+        <p>За несколько минут до начала занятия ученики Miss Sanam собрались возле кабинета № 4, ожидая прихода преподавателя. Атмосфера была спокойной, практически безмятежной. Однако эту идиллию нарушил внезапный вопрос:</p>
+
+        <blockquote>— Как сессия?</blockquote>
+
+        <p>Автором вопроса оказалась Камиля. Жертва нашего репортажа — Фарис — ответил коротко, но уверенно:</p>
+
+        <blockquote>— Классно.</blockquote>
+
+        <p>Между собеседниками завязался непринуждённый приятельский разговор. Казалось, ничто не предвещало беды. Но за кулисами уже готовилась операция, масштабы которой никто не мог предсказать.</p>
+
+        <p>Внезапно Карина, воспользовавшись моментом всеобщей расслабленности, незаметно завладела мобильным устройством Камили. Не теряя ни секунды, она активировала камеру и направила объектив на ничего не подозревающую Камилю.</p>
+
+        <p>Однако на этом преступная, с точки зрения личного спокойствия Фариса, деятельность не закончилась.</p>
+
+        <p>После нескольких реплик камера сменила свою цель. Новым объектом наблюдения стал Фарис.</p>
+
+        <p>Ничего не подозревая, он продолжал разговор, пока Карина, сопровождая свои действия зловещей ухмылкой и подозрительно громким смехом, производила десятки, если не сотни фотоснимков.</p>
+
+        <p>По предварительным данным, уровень энтузиазма фотографа значительно превышал допустимые нормы обычной человеческой активности.</p>
+
+        <h3>Показания участников</h3>
+
+        <p><strong>Фарис — пострадавший:</strong></p>
+
+        <blockquote>«Я даже не мог представить, что подобное может происходить в наше время. На секунду я почувствовал себя диким животным, за которым охотятся профессиональные фотоохотники. Считаю, что подобные действия не соответствуют никаким этическим нормам. Я пришёл на английский, а не на кастинг в National Geographic».</blockquote>
+
+        <p><strong>Карина — предполагаемый организатор фотосессии:</strong></p>
+
+        <p>Официальный комментарий на момент публикации получить не удалось. По предварительным данным, подозреваемая продолжает сохранять подозрительное спокойствие. Не исключено, что она уже рассматривает возможность повторения операции.</p>
+
+        <p><strong>Камиля — владелица мобильного устройства:</strong></p>
+
+        <blockquote>«Это сделала не я, и я не несу ответственности за данные фотографии».</blockquote>
+
+        <p>Таким образом, Камиля официально дистанцировалась от произошедшего, оставив главную подозреваемую один на один с общественным мнением.</p>
+
+        <p><strong>Miss Sanam — преподаватель:</strong></p>
+
+        <blockquote>«Как Фарис мог такое позволить?»</blockquote>
+
+        <p>Данная фраза вызвала особый интерес у журналистов. По всей видимости, преподаватель выразила сомнение не только в действиях фотографа, но и в способности пострадавшего обеспечить собственную фотобезопасность.</p>
+
+        <h3>Последствия и общественный резонанс</h3>
+
+        <p>Происшествие вызвало широкий общественный резонанс среди учеников. Теперь каждый, кто собирается возле кабинета № 4, вынужден задумываться о собственной безопасности.</p>
+
+        <p>Эксперты уже рекомендуют:</p>
+
+        <ul>
+            <li>Не оставлять мобильные устройства без присмотра.</li>
+            <li>С осторожностью относиться к людям с подозрительно весёлым выражением лица.</li>
+            <li>При обнаружении направленной на вас камеры немедленно принимать меры.</li>
+            <li>Не отвечать на вопрос «Как сессия?», если рядом находится Карина.</li>
+        </ul>
+
+        <h3>Заключение</h3>
+
+        <p>На данный момент неизвестно, сколько фотографий было сделано, где они будут опубликованы и существует ли резервная копия материалов.</p>
+
+        <p>Одно можно сказать точно: 15 декабря 2026 года стало днём, когда обычный разговор перед уроком превратился в международный скандал местного масштаба.</p>
+
+        <p class="closing">Avenue (Just Speak It), кабинет № 4. Мы следим за развитием событий.</p>
+
+        <p class="tagline">Специальный репортаж. Новости, которые никто не просил, но которые все заслужили.</p>
+    </div>
+</main>
+
+<footer>
+    © 2026 «Ежедневная газета»
+</footer>
+
+</body>
+</html>
